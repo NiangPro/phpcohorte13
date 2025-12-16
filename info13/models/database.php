@@ -21,6 +21,29 @@ try{
     echo "Erreur: ".$e->getMessage()." a la ligne ".__LINE__ ."<br>";
 }
 
+function ajouterUneCategorie($nom, $image){
+    global $db;
+    try{
+        $q = $db->prepare("INSERT INTO categories VALUES(null, :nom, :image)");
+        return $q->execute([
+            "nom" => $nom,
+            "image" => $image
+        ]);
+    }catch(PDOException $e){
+        echo "Erreur: ".$e->getMessage()." a la ligne ".__LINE__ ."<br>";
+    }
+}
+
+function supprimerUneCategorie($id){
+    global $db;
+    try{
+        $q = $db->prepare("DELETE FROM categories WHERE id=:identifiant");
+        return $q->execute(["identifiant" => $id]);
+    }catch(PDOException $e){
+        echo "Erreur: ".$e->getMessage()." a la ligne ".__LINE__ ."<br>";
+    }
+}
+
 function recupererToutesLesCategories(){
     global $db;
     try {

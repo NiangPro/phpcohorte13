@@ -10,7 +10,7 @@
             </div>
         </div>
         <div class="card-body">
-            <form action="" method="post">
+            <form action="" method="post" enctype="multipart/form-data">
                 <div class="form-group">
                     <label for="">Nom</label>
                     <input type="text" name="nom" required class="form-control">
@@ -19,7 +19,7 @@
                     <label for="">Image</label>
                     <input type="file" name="image" required class="form-control">
                 </div>
-                <button type="submit" class="btn btn-success mt-3">Ajouter</button>
+                <button type="submit" name="ajouter" class="btn btn-success mt-3">Ajouter</button>
             </form>
         </div>
     </div>
